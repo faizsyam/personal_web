@@ -2,7 +2,7 @@
  * Vite plugin: agent-readiness outputs, generated from src/data at build time.
  *
  * - transformIndexHtml: injects <head> meta, JSON-LD and the static semantic snapshot.
- * - generateBundle:     emits robots.txt, sitemap.xml (and later phases' files) into dist/.
+ * - generateBundle:     emits robots.txt, sitemap.xml, llms.txt, llms-full.txt and the .md twins into dist/.
  * - configureServer:    serves the same files from `npm run dev`.
  *
  * All content comes from the pure generators in src/agent/. This file only adds
@@ -15,6 +15,8 @@ import { buildHeadTags } from '../src/agent/head';
 import { buildHomeSnapshot, SNAPSHOT_STYLE } from '../src/agent/snapshot';
 import { buildRobotsTxt, buildSitemapXml } from '../src/agent/crawl';
 import { buildHomeGraph, jsonLdScript } from '../src/agent/jsonld';
+import { buildMarkdownDocs, renderDoc } from '../src/agent/markdown';
+import { buildLlmsTxt, buildLlmsFullTxt } from '../src/agent/llms';
 import { WRITINGS } from '../src/data/content';
 
 interface GeneratedFile {
@@ -50,9 +52,15 @@ export function pageLastmod(page: PageMeta): string | undefined {
 
 export function generateFiles(): GeneratedFile[] {
   const lastmod = Object.fromEntries(PAGES.map(p => [p.path, pageLastmod(p)]));
+  const docs = buildMarkdownDocs({ site: lastmod[HOME.path] });
+  const md = 'text/markdown; charset=utf-8';
+  const txt = 'text/plain; charset=utf-8';
   return [
-    { fileName: 'robots.txt', contentType: 'text/plain; charset=utf-8', source: buildRobotsTxt() },
+    { fileName: 'robots.txt', contentType: txt, source: buildRobotsTxt() },
     { fileName: 'sitemap.xml', contentType: 'application/xml; charset=utf-8', source: buildSitemapXml(PAGES, lastmod) },
+    { fileName: 'llms.txt', contentType: txt, source: buildLlmsTxt(docs) },
+    { fileName: 'llms-full.txt', contentType: txt, source: buildLlmsFullTxt(docs) },
+    ...docs.map(d => ({ fileName: d.path.slice(1), contentType: md, source: renderDoc(d) })),
   ];
 }
 

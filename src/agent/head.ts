@@ -30,6 +30,9 @@ export function buildHeadTags(page: PageMeta, extra: string[] = []): string {
     `<meta name="twitter:image" content="${esc(image)}" />`,
     `<link rel="alternate" type="application/rss+xml" title="${esc(`${PROFILE.name} on Medium`)}" href="${esc(PROFILE.social.mediumFeed)}" />`,
     ...PROFILE.sameAs.map(href => `<link rel="me" href="${esc(href)}" />`),
+    ...(page.markdownPath
+      ? [`<link rel="alternate" type="text/markdown" title="Markdown version" href="${esc(absUrl(page.markdownPath))}" />`]
+      : []),
     ...extra,
   ];
   return tags.map(t => `    ${t}`).join('\n');

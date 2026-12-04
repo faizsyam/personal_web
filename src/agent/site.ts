@@ -26,6 +26,7 @@ export const HOME: PageMeta = {
   title: `${PROFILE.name} (${HERO.handle}) · ${PROFILE.jobTitle}`,
   description: `${PROFILE.name} (${HERO.handle}), ${PROFILE.jobTitle} based in ${PROFILE.location.locality}, ${PROFILE.location.country}. ${PROFILE.shortBio}`,
   sources: ['src/data/sections', 'src/data/profile.ts'],
+  markdownPath: '/index.md',
 };
 
 /** Every HTML page on the site. Later phases append to this list. */
