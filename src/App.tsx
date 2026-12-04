@@ -30,6 +30,7 @@ import {
   CONTACT,
   UI,
 } from './data/content';
+import { PROFILE } from './data/profile';
 import { Project, BackgroundItem, Writing } from './types';
 import { localize } from './lib/localize';
 import { getStatusStyle, getTopicTagStyle } from './lib/styles';
@@ -83,10 +84,10 @@ export default function App() {
   // Handlers
   const handleEmailClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    navigator.clipboard.writeText('faizsyam06@gmail.com');
+    navigator.clipboard.writeText(PROFILE.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2400);
-    window.location.href = `mailto:faizsyam06@gmail.com`;
+    window.location.href = `mailto:${PROFILE.email}`;
   };
 
   const handleTimelineClick = (item: BackgroundItem) => setSelectedBackground(item);
@@ -1033,7 +1034,7 @@ export default function App() {
           </div>
 
           <a
-            href="https://faizsyam.medium.com/"
+            href={PROFILE.social.medium}
             target="_blank"
             rel="noopener noreferrer"
             className="self-start text-[12px] font-mono text-secondary hover:text-accent transition-colors duration-150 inline-flex items-center gap-1.5 uppercase tracking-wider hover:underline underline-offset-4 focus:outline-none"
@@ -1062,7 +1063,7 @@ export default function App() {
           <div className="flex flex-col lg:grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             <div className="flex flex-col gap-4 text-[14.5px] sm:text-[15px] leading-relaxed text-secondary/85 font-light lg:col-span-12 xl:col-span-5">
               <p>
-                {localize({ en: CONTACT['leadEn:'], id: CONTACT['leadEn:'] }, lang)}
+                {localize({ en: CONTACT.leadEn, id: CONTACT.leadId }, lang)}
               </p>
               <p>
                 {localize({ en: CONTACT.secondaryEn, id: CONTACT.secondaryId }, lang)}
