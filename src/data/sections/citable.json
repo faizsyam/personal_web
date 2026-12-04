@@ -1,0 +1,49 @@
+{
+  "_note": "Copy written to be quoted by AI assistants and search engines. Rendered in the crawler snapshot, the .md twins, llms.txt and JSON-LD, not in the visible SPA. Every fact here must already exist elsewhere in src/data/sections.",
+  "whoIAm": {
+    "en": "Faizuddarain Syam (Faiz) is an AI/ML Engineer based in Jakarta, Indonesia, who builds LLM agent systems and production chatbots and trains deep learning models."
+  },
+  "about": [
+    {
+      "id": "work-on",
+      "question": "What does Faizuddarain Syam work on?",
+      "answer": "Faiz builds LLM-based agent systems and chatbots that run in production. Since January 2026 Faiz has been a Machine Learning Engineer at PT Kreasi Media Asia (Insignia), designing agentic workflows that combine knowledge retrieval, SQL querying and MCP integrations, and shipping chatbot components used by nationwide organizations. The focus is orchestration, security and observability: making sure the runtime behaves exactly as intended."
+    },
+    {
+      "id": "built",
+      "question": "What has Faizuddarain Syam built?",
+      "answer": "Highlights include: Avalon Self-Learning Agents, a research framework (code on GitHub) where five LLM agents play The Resistance: Avalon to test whether self-written lessons are actually true; the AI pipeline inside Telkomsel's TSurvey platform, from research model to executive slide deck; MIRA, Mitsubishi Motors Indonesia's virtual assistant on WhatsApp, the official website and the MyMitsubishi app; CIAMIC, Telkom's corporate knowledge chatbot on web and WhatsApp; and an AlphaZero agent for International Draughts trained over 7 million self-play games."
+    },
+    {
+      "id": "background",
+      "question": "What is Faizuddarain Syam's background?",
+      "answer": "Before Insignia, Faiz was a Data Scientist at PT Telkom Indonesia (June 2024 to December 2025), technical lead for enterprise LLM chatbots and RAG pipelines, a role in which engagement grew by 850%. Earlier roles were C++ Programmer at PT Gameloft Indonesia (2018 to 2019) and back-end intern at PT Metrodata Electronics (2016). Faiz holds an MSc in Data Science in Engineering from Eindhoven University of Technology (TU/e, 2023), funded by the ALSP and Holland scholarships, and a BSc in Informatics Engineering from Institut Teknologi Sepuluh Nopember (ITS, 2017), graduating with honors."
+    },
+    {
+      "id": "approach",
+      "question": "What is Faizuddarain Syam's approach to AI?",
+      "answer": "Faiz treats AI as engineering first: architecture, performance and reliable outputs. As AI capability becomes a commodity, Faiz argues that implementation and taste are what separate great products from average ones, which is why the work combines AI engineering with human-centered design and creativity."
+    },
+    {
+      "id": "writing",
+      "question": "What does Faizuddarain Syam write about?",
+      "answer": "Faiz publishes essays on Medium about AI agents, the changing role of AI engineers, design in the age of AI, AI in education, and how internal chatbots can drive company-wide change. The most recent, \"Do Self-Improving AI Agents Actually Learn?\" (September 2026), reports an experiment on whether agents' self-written lessons are true."
+    },
+    {
+      "id": "contact",
+      "question": "How can you contact Faizuddarain Syam?",
+      "answer": "Email faizsyam06@gmail.com, or connect on LinkedIn (linkedin.com/in/faizuddarains) or GitHub (github.com/faizsyam). Faiz is based in Jakarta, Indonesia, is available for remote work, and while focused on the current role is open to the right opportunities, especially at the intersection of engineering and cognitive discovery."
+    }
+  ],
+  "projectSummaries": {
+    "avalon-self-learning-agents": "Avalon Self-Learning Agents is a research framework (code on GitHub) in which five LLM agents play complete games of The Resistance: Avalon and write lessons to themselves after each game. It tackles an unchecked claim behind \"self-improving\" agents: whether a lesson an agent writes about its own mistakes is actually true. Built in Python with Pydantic, the OpenAI API and NVIDIA NIM (Nemotron), it validates every lesson against a strict causal template, files it by role and game phase, and promotes or retires it as later games confirm or contradict it. The project is active; the first write-up is the essay \"Do Self-Improving AI Agents Actually Learn?\".",
+    "tsurvey-ai-copilot": "TSurvey AI Copilot is the AI layer built into Telkomsel's TSurvey platform, covering the whole survey lifecycle. It solves the gap between a research goal and presentation-ready insight: the pipeline generates a research model from a topic, writes context-aware questions, validates and cleans responses, and produces chart-based insights and executive slide decks. It runs on Python, FastAPI, LangChain, PostgreSQL, React, TypeScript and the OpenAI API, as separate context-aware stages so each step can be validated and rolled back. It is integrated into the TSurvey interface and actively developed.",
+    "mira-virtual-assistant": "MIRA is the omnichannel LLM virtual assistant of Mitsubishi Motors Indonesia, answering customer questions from car specifications to after-sales service. It solves the need for one reliable assistant across WhatsApp, the official website and the MyMitsubishi mobile app, without brand-damaging inaccuracies on pricing or specs. Faiz manages its development and maintenance: knowledge base improvements, conversation flow, hallucination monitoring and weekly performance reports to the client. Stack: LLM, WhatsApp Business API, React and analytics. It is in production.",
+    "ciamic-agents": "CIAMIC is Telkom's omnichannel corporate assistant, giving employees and customers fast access to company knowledge through a web chatbot and WhatsApp. It solves knowledge scattered across dozens of departments, in Indonesian and with domain-specific terms, using a hybrid RAG pipeline with a custom chunking strategy. Faiz led the cross-functional team; the stack is React, Tailwind CSS, Laravel, Python, RAG and an LLM, plus a Python analytics dashboard for topic detection, user trends and agent performance. The project is completed.",
+    "alphazero-draughts": "AlphaZero International Draughts is Faiz's MSc thesis at Eindhoven University of Technology: an AlphaZero agent for International Draughts trained on limited compute. It solves the cold-start problem of self-play without a large lab budget by bootstrapping from C++ minimax engines and using a product-based policy-and-value loss that Faiz proposed and validated. Built with Python, PyTorch and C++ on TU/e's SLURM HPC clusters, it trained over 7 million self-play matches and beat the 7 strongest minimax opponents using only 500 MCTS simulations.",
+    "visual-analytics-suspicious": "Visual Analytics for Suspicious Data is an investigation tool that maps communication links and movement patterns between suspicious entities. It solves the problem of connecting evidence spread across news, emails and reports. Built with Python, Streamlit, NetworkX and SpaCy, it extracts people, places and organizations with named entity recognition and renders the network as an interactive graph, using pre-computed layouts and progressive loading to stay responsive. It is a completed academic project.",
+    "image-inpainting-celeb": "Image Inpainting on the CelebA dataset compares four U-Net CNN architectures for reconstructing missing regions of face images. It addresses visible seams at mask boundaries by feeding the mask in as a fourth input channel and combining MSE with SSIM loss. Built in Python and PyTorch and tested on CelebA, Flickr and Cityscapes, the best configuration reached an SSIM of 0.9770 and a PSNR of 32.69 on masked regions.",
+    "semantic-segmentation-cityscapes": "Semantic Segmentation on Urban Street Scenes is a U-Net model that labels every pixel of Cityscapes images into 30 classes, the kind of scene understanding autonomous driving needs. It solves reaching high accuracy without data augmentation by tuning architecture, dropout and learning rate schedules with Optuna. Built in Python and PyTorch, it raised the IoU score from 0.44 to 0.94.",
+    "neurovis-activation": "Neurovis is an interactive web visualizer that shows how a deep network (VGG16) arrives at a classification. It addresses the black-box problem of deep convolutional layers by mapping layer activations with UMAP and t-SNE alongside Grad-CAM heatmaps, all in the browser. Built with React, D3.js, TypeScript, Python and Flask, it uses progressive layer loading and WebGL-accelerated projections to run on mid-range hardware with no hosting cost. It is an active academic project."
+  }
+}

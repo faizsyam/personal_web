@@ -30,6 +30,7 @@ import {
   CONTACT,
   UI,
 } from './data/content';
+import { PROFILE } from './data/profile';
 import { Project, BackgroundItem, Writing } from './types';
 import { localize } from './lib/localize';
 import { getStatusStyle, getTopicTagStyle } from './lib/styles';
@@ -83,10 +84,10 @@ export default function App() {
   // Handlers
   const handleEmailClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    navigator.clipboard.writeText('faizsyam06@gmail.com');
+    navigator.clipboard.writeText(PROFILE.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2400);
-    window.location.href = `mailto:faizsyam06@gmail.com`;
+    window.location.href = `mailto:${PROFILE.email}`;
   };
 
   const handleTimelineClick = (item: BackgroundItem) => setSelectedBackground(item);
@@ -123,19 +124,21 @@ export default function App() {
         }`}
       >
         <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 h-full flex items-center justify-between">
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          <a
+            href="#home"
+            onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             className="flex items-center gap-2 text-[14px] font-serif font-medium tracking-tight text-primary hover:text-accent transition-all duration-300 cursor-pointer focus:outline-none"
           >
             <span className="w-6 h-6 border border-surface/80 rounded flex items-center justify-center text-[11px] font-mono text-secondary">F</span>
             Faiz
-          </button>
+          </a>
 
           <nav className="hidden sm:flex items-center gap-8 sm:gap-10">
             {SECTION_LABELS.navItems.map((navItem) => (
-              <motion.button
+              <motion.a
                 key={navItem.id}
-                onClick={() => scrollTo(navItem.id)}
+                href={`#${navItem.id}`}
+                onClick={(e) => { e.preventDefault(); scrollTo(navItem.id); }}
                 whileHover={{ y: -3, transition: { type: 'spring', stiffness: 500, damping: 22, mass: 0.3 } }}
                 whileTap={{ scale: 0.95, transition: { type: 'spring', stiffness: 600, damping: 20, mass: 0.3 } }}
                 transition={{
@@ -144,7 +147,7 @@ export default function App() {
                   damping: 12,
                   mass: 0.7
                 }}
-                className={`text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-widest transition-colors duration-150 cursor-pointer focus:outline-none relative py-1 ${
+                className={`inline-block text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-widest transition-colors duration-150 cursor-pointer focus:outline-none relative py-1 ${
                   activeSection === navItem.id ? 'text-primary' : 'text-secondary hover:text-primary'
                 }`}
               >
@@ -156,7 +159,7 @@ export default function App() {
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
-              </motion.button>
+              </motion.a>
             ))}
           </nav>
 
@@ -207,10 +210,14 @@ export default function App() {
         </div>
       </header>
 
-      <main className="w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 flex flex-col gap-32 sm:gap-40 relative z-10">
+      {/* One <main> landmark around all content; display:contents keeps the existing flex layout untouched */}
+      <main className="contents">
+      <div className="w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 flex flex-col gap-32 sm:gap-40 relative z-10">
 
         {/* ── HERO ── */}
         <section id="home" className="relative grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-12 lg:gap-16 min-h-screen min-h-[calc(100vh-56px)] pt-14 sm:pt-18 lg:pt-20">
+          {/* Page heading for assistive tech and crawlers; the visible name is the HelloSticker */}
+          <h1 className="sr-only">{PROFILE.name} ({HERO.handle}), {PROFILE.jobTitle}</h1>
 
           {/* Left */}
           <div className="flex flex-col justify-between lg:justify-start min-h-0">
@@ -274,16 +281,17 @@ export default function App() {
               className="flex items-center gap-3 mb-10"
             >
               {HERO.ctas.map((cta, idx) => (
-                <motion.button
+                <motion.a
                   key={cta.target}
-                  onClick={() => scrollTo(cta.target)}
+                  href={`#${cta.target}`}
+                  onClick={(e) => { e.preventDefault(); scrollTo(cta.target); }}
                   whileHover={{ y: -3, scale: 1.035, transition: { type: 'spring', stiffness: 500, damping: 22, mass: 0.3 } }}
                   whileTap={{ scale: 0.96 }}
                   transition={{ type: 'spring', stiffness: 500, damping: 22, mass: 0.3 }}
                   className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-[13.5px] font-medium transition-all duration-200 cursor-pointer focus:outline-none ${idx === 0 ? 'bg-accent text-bg hover:bg-accent/90 hover:shadow-[0_8px_20px_rgba(43,76,126,0.15)]' : 'border border-surface/80 hover:border-highlight/30 bg-surface/10 hover:bg-surface/30 text-primary'}`}
                 >
                   {localize({ en: cta.labelEn, id: cta.labelId }, lang)} <span>→</span>
-                </motion.button>
+                </motion.a>
               ))}
             </motion.div>
 
@@ -381,7 +389,7 @@ export default function App() {
             </motion.div>
           </motion.div>
         </section>
-      </main>
+      </div>
 
       {/* ── COLLABORATORS ── */}
         <motion.section
@@ -557,7 +565,7 @@ export default function App() {
                               : 'border-highlight/25 dark:border-highlight/45 bg-white group-hover:border-highlight/60 group-hover:bg-bg'
                           }`}>
                             {item.logoPath ? (
-                              <img src={item.logoPath} alt="" className="w-7 h-7 object-contain" />
+                              <img src={item.logoPath} alt={`${localize(item.organization, lang)} logo`} className="w-7 h-7 object-contain" />
                             ) : (
                               lookupIcon(item.id as any, isLatest)
                             )}
@@ -661,7 +669,7 @@ export default function App() {
                                   {/* Emblem */}
                                   <div className="absolute -left-[35px] top-[14px] w-11 h-11 rounded-full border flex items-center justify-center overflow-hidden transition-[border-color,background-color,box-shadow] duration-300 z-10 border-highlight/25 dark:border-highlight/45 bg-white group-hover:border-highlight/60 group-hover:bg-bg">
                                     {item.logoPath ? (
-                                      <img src={item.logoPath} alt="" className="w-7 h-7 object-contain" />
+                                      <img src={item.logoPath} alt={`${localize(item.organization, lang)} logo`} className="w-7 h-7 object-contain" />
                                     ) : (
                                       lookupIcon(item.id as any, isLatest)
                                     )}
@@ -745,7 +753,7 @@ export default function App() {
                                   {/* Emblem */}
                                   <div className="absolute -left-[35px] top-[14px] w-11 h-11 rounded-full border flex items-center justify-center overflow-hidden transition-[border-color,background-color,box-shadow] duration-300 z-10 border-highlight/25 dark:border-highlight/45 bg-white group-hover:border-highlight/60 group-hover:bg-bg">
                                     {item.logoPath ? (
-                                      <img src={item.logoPath} alt="" className="w-7 h-7 object-contain" />
+                                      <img src={item.logoPath} alt={`${localize(item.organization, lang)} logo`} className="w-7 h-7 object-contain" />
                                     ) : (
                                       lookupIcon(item.id as any, isLatest)
                                     )}
@@ -827,7 +835,7 @@ export default function App() {
                       <div className="absolute inset-0 bg-grid-fine opacity-10 pointer-events-none z-10" />
                       <img
                         src={project.imagePath}
-                        alt=""
+                        alt={`${project.name} cover image`}
                         className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                       />
                       {/* Subtle bottom fade for seamless transition to content */}
@@ -892,7 +900,7 @@ export default function App() {
                           <div className="absolute inset-0 bg-grid-fine opacity-10 pointer-events-none z-10" />
                           <img
                             src={project.imagePath}
-                            alt=""
+                            alt={`${project.name} cover image`}
                             className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                           />
                           <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white/60 to-transparent pointer-events-none" />
@@ -1022,7 +1030,7 @@ export default function App() {
                     <div className="flex-shrink-0 h-20 sm:h-24 aspect-[4/3] rounded-lg overflow-hidden bg-surface/30 border border-surface/50 group-hover:border-highlight/20 transition-all duration-300">
                       <img
                         src={write.imagePath}
-                        alt=""
+                        alt={write.title}
                         className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                       />
                     </div>
@@ -1033,7 +1041,7 @@ export default function App() {
           </div>
 
           <a
-            href="https://faizsyam.medium.com/"
+            href={PROFILE.social.medium}
             target="_blank"
             rel="noopener noreferrer"
             className="self-start text-[12px] font-mono text-secondary hover:text-accent transition-colors duration-150 inline-flex items-center gap-1.5 uppercase tracking-wider hover:underline underline-offset-4 focus:outline-none"
@@ -1062,7 +1070,7 @@ export default function App() {
           <div className="flex flex-col lg:grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             <div className="flex flex-col gap-4 text-[14.5px] sm:text-[15px] leading-relaxed text-secondary/85 font-light lg:col-span-12 xl:col-span-5">
               <p>
-                {localize({ en: CONTACT['leadEn:'], id: CONTACT['leadEn:'] }, lang)}
+                {localize({ en: CONTACT.leadEn, id: CONTACT.leadId }, lang)}
               </p>
               <p>
                 {localize({ en: CONTACT.secondaryEn, id: CONTACT.secondaryId }, lang)}
@@ -1118,9 +1126,13 @@ export default function App() {
         {/* FOOTER */}
         <footer className="pt-10 pb-4 border-t border-surface/30 flex items-center justify-between select-none">
           <p className="text-[11.5px] text-secondary/50 font-mono">{localize({ en: UI.footer.copyrightEn, id: UI.footer.copyrightId }, lang)}</p>
-          <span className="text-[10px] font-mono text-secondary/30 uppercase tracking-widest">{localize({ en: UI.footer.taglineEn, id: UI.footer.taglineId }, lang)}</span>
+          <div className="flex items-center gap-4">
+            <a href="/agents" className="text-[10px] font-mono text-secondary/50 hover:text-primary uppercase tracking-widest transition-colors duration-150">{localize({ en: UI.footer.agentsLinkEn, id: UI.footer.agentsLinkId }, lang)}</a>
+            <span className="text-[10px] font-mono text-secondary/30 uppercase tracking-widest">{localize({ en: UI.footer.taglineEn, id: UI.footer.taglineId }, lang)}</span>
+          </div>
         </footer>
       </div>
+      </main>
 
       <Suspense fallback={null}>
         <AnimatePresence>

@@ -77,9 +77,9 @@ export default function HelloSticker() {
             <div className="absolute inset-x-0 top-0 h-[1.2px] bg-white/20" />
             <div className="absolute inset-0 bg-gradient-to-r from-white/[0.03] via-transparent to-black/[0.03]" />
 
-            <h2 className="text-[19px] sm:text-[22px] font-extrabold tracking-[0.14em] leading-none uppercase select-none font-sans drop-shadow-[0_1px_0.5px_rgba(0,0,0,0.18)]">
+            <p className="text-[19px] sm:text-[22px] font-extrabold tracking-[0.14em] leading-none uppercase select-none font-sans drop-shadow-[0_1px_0.5px_rgba(0,0,0,0.18)]">
               HELLO
-            </h2>
+            </p>
             <p className="text-[11px] sm:text-[10.5px] font-mono tracking-[0.18em] uppercase text-white/95 mt-1 font-semibold select-none">
               my name is
             </p>
