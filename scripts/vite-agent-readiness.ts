@@ -1,7 +1,7 @@
 /**
  * Vite plugin: agent-readiness outputs, generated from src/data at build time.
  *
- * - transformIndexHtml: injects <head> meta and the static semantic snapshot.
+ * - transformIndexHtml: injects <head> meta, JSON-LD and the static semantic snapshot.
  * - generateBundle:     emits robots.txt, sitemap.xml (and later phases' files) into dist/.
  * - configureServer:    serves the same files from `npm run dev`.
  *
@@ -14,6 +14,7 @@ import { PAGES, HOME, parseContentDate, type PageMeta } from '../src/agent/site'
 import { buildHeadTags } from '../src/agent/head';
 import { buildHomeSnapshot, SNAPSHOT_STYLE } from '../src/agent/snapshot';
 import { buildRobotsTxt, buildSitemapXml } from '../src/agent/crawl';
+import { buildHomeGraph, jsonLdScript } from '../src/agent/jsonld';
 import { WRITINGS } from '../src/data/content';
 
 interface GeneratedFile {
@@ -70,7 +71,7 @@ export function agentReadinessPlugin(): Plugin {
           throw new Error('[agent-readiness] index.html is missing the agent:head or agent:snapshot marker');
         }
         return html
-          .replace(HEAD_MARK, `${buildHeadTags(HOME).trimStart()}\n    ${SNAPSHOT_STYLE}`)
+          .replace(HEAD_MARK, `${buildHeadTags(HOME, [jsonLdScript(buildHomeGraph(HOME, pageLastmod(HOME)))]).trimStart()}\n    ${SNAPSHOT_STYLE}`)
           .replace(ROOT_MARK, buildHomeSnapshot());
       },
     },
