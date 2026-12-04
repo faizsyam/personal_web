@@ -13,7 +13,7 @@
  *   /contact.md             how to reach Faiz
  */
 import { PROFILE } from '../data/profile';
-import { HERO, INTRO, INTRO_SLIDES, BACKGROUND, PROJECTS, WRITINGS, CONTACT, SECTION_LABELS } from '../data/content';
+import { HERO, INTRO, INTRO_SLIDES, BACKGROUND, PROJECTS, WRITINGS, CONTACT, SECTION_LABELS, CITABLE } from '../data/content';
 import type { BackgroundItem, Project, Writing } from '../types';
 import { absUrl, parseContentDate } from './site';
 import { projectAnchor, writingAnchor } from './jsonld';
@@ -88,7 +88,9 @@ function timelineMd(item: BackgroundItem): string {
 
 function projectBody(p: Project, level = 2): string {
   const h = '#'.repeat(level);
+  const summary = CITABLE.projectSummaries[p.id];
   return [
+    ...(summary ? [summary, ''] : []),
     `- Type: ${p.type} project`,
     `- Status: ${p.status}`,
     `- Domains: ${p.domainTags.join(', ')}`,
@@ -139,7 +141,8 @@ function contactBody(): string {
 
 function aboutBody(): string {
   return [
-    `${PROFILE.name} (${HERO.handle}) is an ${PROFILE.jobTitle} based in ${PROFILE.location.display}.`,
+    ...CITABLE.about.flatMap(q => [`## ${q.question}`, '', q.answer, '']),
+    `## In ${HERO.handle}'s own words`,
     '',
     ...INTRO.intro.en.flatMap(p => [p, '']),
     `## ${INTRO.readMore.title}`,

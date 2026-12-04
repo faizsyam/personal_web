@@ -8,7 +8,7 @@
  *
  * Never invent facts. Anything unknown is listed in PROFILE_TODO.
  */
-import { HERO, INTRO, CONTACT, BACKGROUND, WORK_ITEMS, EDUCATION_ITEMS } from './content';
+import { HERO, INTRO, CONTACT, BACKGROUND, WORK_ITEMS, EDUCATION_ITEMS, CITABLE } from './content';
 import type { BackgroundItem } from '../types';
 
 /** Canonical origin, no trailing slash. */
@@ -45,8 +45,10 @@ export const PROFILE = {
   alternateNames: [HERO.handle, 'faizsyam', 'faizuddarains'],
   /** Chosen by Faiz on 2026-12-04 among the titles used on the site. */
   jobTitle: 'AI/ML Engineer',
-  /** One factual sentence. Derived from the hero one-liner. */
-  shortBio: HERO.oneLiner,
+  /** One factual "who I am" sentence (citable.json), used as the description everywhere. */
+  shortBio: CITABLE.whoIAm.en,
+  /** The hero one-liner, in Faiz's own first-person voice. */
+  oneLiner: HERO.oneLiner,
   /** Longer bio: the About paragraphs, English. */
   longBio: INTRO.intro.en,
   longBioId: INTRO.intro.id,

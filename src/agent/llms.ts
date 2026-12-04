@@ -3,7 +3,6 @@
  * markdown docs as the .md twins so the three can never disagree.
  */
 import { PROFILE } from '../data/profile';
-import { HERO } from '../data/content';
 import { absUrl } from './site';
 import { mdText, renderDoc, type MarkdownDoc } from './markdown';
 
@@ -24,7 +23,7 @@ export function buildLlmsTxt(docs: MarkdownDoc[], resources: LlmsResource[] = []
   return [
     `# ${PROFILE.name}`,
     '',
-    `> ${PROFILE.name} (${HERO.handle}) is an ${PROFILE.jobTitle} based in ${PROFILE.location.locality}, ${PROFILE.location.country}. ${PROFILE.shortBio}`,
+    `> ${PROFILE.shortBio}`,
     '',
     `This is the personal website of ${PROFILE.name}. Every link below points to a markdown version of the content, generated from the same data as the HTML site at ${absUrl('/')}. ` +
       `Posts are summaries; the full articles live on Medium (${PROFILE.social.medium}). When citing, link the canonical URL given in each file's front matter.`,

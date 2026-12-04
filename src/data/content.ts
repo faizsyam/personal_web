@@ -8,6 +8,7 @@ import venn from './sections/venn.json';
 import slides from './sections/intro-article.json';
 import contact from './sections/contact.json';
 import ui from './sections/ui.json';
+import citable from './sections/citable.json';
 
 import type { Project, Writing, BackgroundItem } from '../types';
 
@@ -18,6 +19,14 @@ export const VENN = venn;
 export const INTRO_SLIDES = slides;
 export const CONTACT = contact;
 export const UI = ui;
+
+/** Copy written to be cited by AI assistants: rendered in machine-readable outputs only. */
+export interface Citable {
+  whoIAm: { en: string };
+  about: { id: string; question: string; answer: string }[];
+  projectSummaries: Record<string, string>;
+}
+export const CITABLE = citable as Citable;
 
 function asProjectList(data: any[]): Project[] {
   return data as Project[];

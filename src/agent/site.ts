@@ -24,7 +24,7 @@ export const absUrl = (path: string) => (/^https?:\/\//.test(path) ? path : `${S
 export const HOME: PageMeta = {
   path: '/',
   title: `${PROFILE.name} (${HERO.handle}) · ${PROFILE.jobTitle}`,
-  description: `${PROFILE.name} (${HERO.handle}), ${PROFILE.jobTitle} based in ${PROFILE.location.locality}, ${PROFILE.location.country}. ${PROFILE.shortBio}`,
+  description: PROFILE.shortBio,
   sources: ['src/data/sections', 'src/data/profile.ts'],
   markdownPath: '/index.md',
 };

@@ -6,7 +6,7 @@
  * across pages.
  */
 import { PROFILE, IDS, SITE_URL } from '../data/profile';
-import { PROJECTS, WRITINGS } from '../data/content';
+import { PROJECTS, WRITINGS, CITABLE } from '../data/content';
 import type { Project, Writing } from '../types';
 import { absUrl, parseContentDate, type PageMeta } from './site';
 
@@ -75,8 +75,8 @@ export function projectNode(p: Project): Node {
     '@id': projectId(p),
     name: p.name,
     headline: p.subtitle.en,
-    description: p.description.en,
-    abstract: p.context.en,
+    description: CITABLE.projectSummaries[p.id] ?? p.description.en,
+    abstract: p.description.en,
     url: projectAnchor(p),
     ...(p.link ? (isCode ? { codeRepository: p.link } : { sameAs: p.link }) : {}),
     ...(isCode && languages.length ? { programmingLanguage: languages } : {}),
@@ -110,6 +110,24 @@ export function writingNode(w: Writing): Node {
   };
 }
 
+const FAQ_ID = `${SITE_URL}/#faq`;
+
+/** The question-style About answers, as a FAQPage. They are rendered in the static snapshot's About section. */
+export function faqNode(): Node {
+  return {
+    '@type': 'FAQPage',
+    '@id': FAQ_ID,
+    name: `Questions about ${PROFILE.name}`,
+    about: { '@id': IDS.person },
+    mainEntity: CITABLE.about.map(q => ({
+      '@type': 'Question',
+      name: q.question,
+      url: `${SITE_URL}/#faq-${q.id}`,
+      acceptedAnswer: { '@type': 'Answer', text: q.answer },
+    })),
+  };
+}
+
 export function breadcrumbNode(page: PageMeta, trail: { name: string; path: string }[]): Node {
   return {
     '@type': 'BreadcrumbList',
@@ -136,10 +154,11 @@ export function buildHomeGraph(page: PageMeta, dateModified?: string): Node {
         mainEntity: { '@id': IDS.person },
         about: { '@id': IDS.person },
         ...(dateModified ? { dateModified } : {}),
-        hasPart: [...projects, ...writings].map(n => ({ '@id': n['@id'] })),
+        hasPart: [{ '@id': FAQ_ID }, ...projects, ...writings].map(n => ({ '@id': n['@id'] })),
       },
       personNode(),
       websiteNode(),
+      faqNode(),
       ...projects,
       ...writings,
     ],

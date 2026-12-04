@@ -8,7 +8,7 @@
  * Without JS, a <noscript> style removes the cover and the snapshot is readable.
  */
 import { PROFILE } from '../data/profile';
-import { HERO, INTRO, INTRO_SLIDES, SECTION_LABELS, BACKGROUND, PROJECTS, WRITINGS, CONTACT, UI } from '../data/content';
+import { HERO, INTRO, INTRO_SLIDES, SECTION_LABELS, BACKGROUND, PROJECTS, WRITINGS, CONTACT, UI, CITABLE } from '../data/content';
 import type { BackgroundItem } from '../types';
 import { esc, parseContentDate } from './site';
 
@@ -47,6 +47,7 @@ export function buildHomeSnapshot(): string {
   const projects = PROJECTS.map(
     p => `<article id="project-card-${esc(p.id)}">
 <h3>${esc(p.name)}</h3>
+${CITABLE.projectSummaries[p.id] ? `<p>${esc(CITABLE.projectSummaries[p.id])}</p>` : ''}
 <p><strong>${esc(p.subtitle.en)}</strong></p>
 <p><small>${esc(p.type)} project · ${esc(p.status)} · ${esc(p.domainTags.join(', '))}</small></p>
 ${p.imagePath ? `<img src="${esc(p.imagePath)}" alt="${esc(`${p.name} cover image`)}" width="320" loading="lazy" />` : ''}
@@ -87,11 +88,14 @@ ${p.link ? `<p><a href="${esc(p.link)}" rel="noopener">Project link</a></p>` : '
 <h1>${esc(PROFILE.name)} (${esc(HERO.handle)}), ${esc(PROFILE.jobTitle)}</h1>
 <img src="${esc(PROFILE.imagePath)}" alt="${esc(`Portrait of ${PROFILE.name}`)}" width="240" height="240" />
 <p>${esc(PROFILE.shortBio)}</p>
+<p>${esc(PROFILE.oneLiner)}</p>
 <p>${esc(HERO.tagline.headlineEn)} ${esc(HERO.tagline.tailEn)}</p>
 <p>${esc(PROFILE.location.display)}. ${esc(HERO.profile.bio)} Focus: ${esc(HERO.profile.tags.join(', '))}.</p>
 </section>
 <section id="about">
 <h2>${esc(heading('about'))}</h2>
+${CITABLE.about.map(q => `<h3 id="faq-${esc(q.id)}">${esc(q.question)}</h3>\n<p>${esc(q.answer)}</p>`).join('\n')}
+<h3>In ${esc(HERO.handle)}'s own words</h3>
 ${paras(INTRO.intro.en)}
 <h3>${esc(INTRO.readMore.title)}</h3>
 ${slides}
