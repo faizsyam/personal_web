@@ -165,6 +165,36 @@ export function buildHomeGraph(page: PageMeta, dateModified?: string): Node {
   };
 }
 
+/** Graph for a plain sub-page (e.g. /agents): WebPage + breadcrumb, linked to the same Person and WebSite. */
+export function buildSubPageGraph(page: PageMeta, crumbName: string, dateModified?: string): Node {
+  const url = absUrl(page.path);
+  const crumbs = breadcrumbNode(page, [
+    { name: 'Home', path: '/' },
+    { name: crumbName, path: page.path },
+  ]);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: page.title,
+        description: page.description,
+        inLanguage: 'en',
+        isPartOf: { '@id': IDS.website },
+        about: { '@id': IDS.person },
+        author: { '@id': IDS.person },
+        breadcrumb: { '@id': crumbs['@id'] },
+        ...(dateModified ? { dateModified } : {}),
+      },
+      crumbs,
+      personNode(),
+      websiteNode(),
+    ],
+  };
+}
+
 /** Serialise for a <script type="application/ld+json"> tag; "<" is escaped so no content can close the script. */
 export function jsonLdScript(graph: Node): string {
   return `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>`;

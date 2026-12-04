@@ -29,9 +29,6 @@ export const HOME: PageMeta = {
   markdownPath: '/index.md',
 };
 
-/** Every HTML page on the site. Later phases append to this list. */
-export const PAGES: PageMeta[] = [HOME];
-
 /** Escape text for HTML element content and double-quoted attributes. */
 export function esc(s: unknown): string {
   return String(s ?? '')

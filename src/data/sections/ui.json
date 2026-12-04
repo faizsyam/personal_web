@@ -3,7 +3,9 @@
     "copyrightEn": "© Faizuddarain Syam · 2026",
     "copyrightId": "© Faizuddarain Syam · 2026",
     "taglineEn": "AI · Human · Creativity",
-    "taglineId": "AI · Manusia · Kreativitas"
+    "taglineId": "AI · Manusia · Kreativitas",
+    "agentsLinkEn": "For AI agents",
+    "agentsLinkId": "Untuk agen AI"
   },
   "collaborators": [
     { "src": "/logos/telkom.png", "alt": "Telkom" },

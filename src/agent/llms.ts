@@ -49,10 +49,12 @@ export function buildLlmsTxt(docs: MarkdownDoc[], resources: LlmsResource[] = []
     `- [Email](mailto:${PROFILE.email}): direct contact`,
     ...PROFILE.sameAs.map(u => `- [${new URL(u).hostname.replace(/^www\./, '')}](${u}): profile`),
     '',
+    ...(resources.length
+      ? ['## For AI agents', '', ...resources.map(r => `- [${mdText(r.title)}](${r.url}): ${r.description}`), '']
+      : []),
     '## Optional',
     '',
     `- [llms-full.txt](${absUrl('/llms-full.txt')}): all of the above concatenated into one markdown file`,
-    ...resources.map(r => `- [${mdText(r.title)}](${r.url}): ${r.description}`),
     '',
   ].join('\n');
 }

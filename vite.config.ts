@@ -38,6 +38,15 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    build: {
+      rollupOptions: {
+        // /agents is a second, static page (see scripts/vite-agent-readiness.ts).
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          agents: path.resolve(__dirname, 'agents/index.html'),
+        },
+      },
+    },
     server: {
       hmr: process.env.DISABLE_HMR !== 'true',
       watch: process.env.DISABLE_HMR === 'true' ? null : {},

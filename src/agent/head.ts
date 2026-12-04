@@ -8,12 +8,13 @@ import { absUrl, esc, type PageMeta } from './site';
 export function buildHeadTags(page: PageMeta, extra: string[] = []): string {
   const url = absUrl(page.path);
   const image = PROFILE.image;
+  const isProfile = page.path === '/';
   const tags = [
     `<title>${esc(page.title)}</title>`,
     `<meta name="description" content="${esc(page.description)}" />`,
     `<meta name="author" content="${esc(PROFILE.name)}" />`,
     `<link rel="canonical" href="${esc(url)}" />`,
-    `<meta property="og:type" content="profile" />`,
+    `<meta property="og:type" content="${isProfile ? 'profile' : 'website'}" />`,
     `<meta property="og:site_name" content="${esc(PROFILE.name)}" />`,
     `<meta property="og:title" content="${esc(page.title)}" />`,
     `<meta property="og:description" content="${esc(page.description)}" />`,
@@ -22,8 +23,12 @@ export function buildHeadTags(page: PageMeta, extra: string[] = []): string {
     `<meta property="og:image:alt" content="${esc(`Portrait of ${PROFILE.name}`)}" />`,
     `<meta property="og:locale" content="en_US" />`,
     `<meta property="og:locale:alternate" content="id_ID" />`,
-    `<meta property="profile:first_name" content="${esc(PROFILE.name.split(' ')[0])}" />`,
-    `<meta property="profile:last_name" content="${esc(PROFILE.name.split(' ').slice(1).join(' '))}" />`,
+    ...(isProfile
+      ? [
+          `<meta property="profile:first_name" content="${esc(PROFILE.name.split(' ')[0])}" />`,
+          `<meta property="profile:last_name" content="${esc(PROFILE.name.split(' ').slice(1).join(' '))}" />`,
+        ]
+      : []),
     `<meta name="twitter:card" content="summary" />`,
     `<meta name="twitter:title" content="${esc(page.title)}" />`,
     `<meta name="twitter:description" content="${esc(page.description)}" />`,

@@ -122,7 +122,7 @@ ${writings}
 <ul>${contact}</ul>
 </section>
 </main>
-<footer><p>${esc(UI.footer.copyrightEn)}</p></footer>
+<footer><p>${esc(UI.footer.copyrightEn)} · <a href="/agents">For AI agents</a> · <a href="/llms.txt">llms.txt</a></p></footer>
 </div>`;
 }
 

@@ -1124,7 +1124,10 @@ export default function App() {
         {/* FOOTER */}
         <footer className="pt-10 pb-4 border-t border-surface/30 flex items-center justify-between select-none">
           <p className="text-[11.5px] text-secondary/50 font-mono">{localize({ en: UI.footer.copyrightEn, id: UI.footer.copyrightId }, lang)}</p>
-          <span className="text-[10px] font-mono text-secondary/30 uppercase tracking-widest">{localize({ en: UI.footer.taglineEn, id: UI.footer.taglineId }, lang)}</span>
+          <div className="flex items-center gap-4">
+            <a href="/agents" className="text-[10px] font-mono text-secondary/50 hover:text-primary uppercase tracking-widest transition-colors duration-150">{localize({ en: UI.footer.agentsLinkEn, id: UI.footer.agentsLinkId }, lang)}</a>
+            <span className="text-[10px] font-mono text-secondary/30 uppercase tracking-widest">{localize({ en: UI.footer.taglineEn, id: UI.footer.taglineId }, lang)}</span>
+          </div>
         </footer>
       </div>
 
