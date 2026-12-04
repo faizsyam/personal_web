@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import fs from 'fs';
 import {defineConfig} from 'vite';
+import {agentReadinessPlugin} from './scripts/vite-agent-readiness';
 
 // Plugin to scan public/images/ and expose as a virtual module
 function imageListPlugin() {
@@ -31,7 +32,7 @@ function imageListPlugin() {
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), imageListPlugin()],
+    plugins: [react(), tailwindcss(), imageListPlugin(), agentReadinessPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

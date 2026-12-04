@@ -26,6 +26,8 @@ export function useLanguage(): {
   const [lang, setLang] = useState<Language>(getInitialLang);
 
   useEffect(() => {
+    // Keep <html lang> truthful for screen readers, translators and crawlers that render JS.
+    document.documentElement.lang = lang;
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch {
