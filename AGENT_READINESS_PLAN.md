@@ -1,6 +1,6 @@
 # Agent-Readiness Plan
 
-Phase 0 audit of `faizuddarain-syam`, done 2026-12-04. Nothing has been changed yet.
+Phase 0 audit of `faizuddarain-syam`, done 2026-12-04. **Status: all phases implemented on `feat/agent-readiness`. See [AGENT_READINESS.md](AGENT_READINESS.md) for how it works and how to maintain it.**
 
 ---
 

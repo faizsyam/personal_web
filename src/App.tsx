@@ -210,7 +210,9 @@ export default function App() {
         </div>
       </header>
 
-      <main className="w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 flex flex-col gap-32 sm:gap-40 relative z-10">
+      {/* One <main> landmark around all content; display:contents keeps the existing flex layout untouched */}
+      <main className="contents">
+      <div className="w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 flex flex-col gap-32 sm:gap-40 relative z-10">
 
         {/* ── HERO ── */}
         <section id="home" className="relative grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-12 lg:gap-16 min-h-screen min-h-[calc(100vh-56px)] pt-14 sm:pt-18 lg:pt-20">
@@ -387,7 +389,7 @@ export default function App() {
             </motion.div>
           </motion.div>
         </section>
-      </main>
+      </div>
 
       {/* ── COLLABORATORS ── */}
         <motion.section
@@ -1130,6 +1132,7 @@ export default function App() {
           </div>
         </footer>
       </div>
+      </main>
 
       <Suspense fallback={null}>
         <AnimatePresence>
