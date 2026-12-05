@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { springModal } from '../lib/animations';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { INTRO_SLIDES } from '../data/content';
 import { localize } from '../lib/localize';
@@ -86,7 +87,7 @@ export default function IntroArticleModal({ isOpen, onClose, lang }: IntroArticl
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
           onClick={onClose}
-          className="fixed inset-0 bg-[#161614]/60 backdrop-blur-xl cursor-pointer"
+          className="fixed inset-0 bg-[#161614]/60 backdrop-blur-sm cursor-pointer"
         />
 
         {/* Modal */}
@@ -96,7 +97,7 @@ export default function IntroArticleModal({ isOpen, onClose, lang }: IntroArticl
           initial={{ opacity: 0, y: 40, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.97 }}
-          transition={{ type: 'spring', stiffness: 380, damping: 26, mass: 0.8 }}
+          transition={springModal}
           className="relative bg-bg w-full max-w-2xl h-auto max-h-[92vh] rounded-2xl shadow-2xl border border-surface/60 overflow-hidden z-10 flex flex-col font-sans text-primary scrollbar"
         >
           {/* Header */}

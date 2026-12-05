@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
+import { springModal } from '../lib/animations';
 import { BackgroundItem } from '../types';
 import { localize } from '../lib/localize';
 import { UI } from '../data/content';
@@ -59,7 +60,7 @@ export default function BackgroundModal({ item, onClose, lang }: BackgroundModal
         exit={{ opacity: 0 }}
         transition={{ duration: 0.18 }}
         onClick={onClose}
-        className="absolute inset-0 bg-[#181815]/65 backdrop-blur-md cursor-pointer"
+        className="absolute inset-0 bg-[#181815]/65 backdrop-blur-sm cursor-pointer"
         id="modal-backdrop-background"
       />
 
@@ -70,12 +71,7 @@ export default function BackgroundModal({ item, onClose, lang }: BackgroundModal
         initial={{ opacity: 0, y: 20, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 12, scale: 0.97 }}
-        transition={{
-          type: 'spring',
-          stiffness: 450,
-          damping: 20,
-          mass: 0.8
-        }}
+        transition={springModal}
         className="relative bg-bg w-full max-w-2xl h-auto max-h-[88vh] rounded-2xl shadow-[0_32px_80px_rgba(24,24,21,0.22),0_1px_3px_rgba(24,24,21,0.04),inset_0_1px_0_rgba(255,255,255,0.7)] border border-surface/80 overflow-y-auto z-10 p-5 sm:p-8 md:p-10 flex flex-col gap-6 font-sans text-primary focus:outline-none scrollbar"
         id="modal-background-panel"
       >
