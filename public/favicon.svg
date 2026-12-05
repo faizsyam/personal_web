@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Mirrors the header logo in src/App.tsx: rounded square, surface border, mono "F" in secondary -->
+  <rect x="1.5" y="1.5" width="29" height="29" rx="6" fill="#FAF9F6" stroke="#E3DFCE" stroke-width="3"/>
+  <text x="16" y="22.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="600" fill="#2D3D4E">F</text>
+</svg>
