@@ -51,6 +51,34 @@
   --color-surface: #E3DFCE;
 
   --animate-spin-slow: spin 16s linear infinite;
+
+  /* Motion tokens: fast-out, soft landing */
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/*
+ * Hover lift + press, done in CSS on the individual `translate` / `scale`
+ * properties. Motion owns `transform` and `opacity` (entrance animations),
+ * so the two never fight: hover starts on the very first frame and never
+ * inherits a slow entrance transition or delay on the way back.
+ * Tune per element with [--lift-y:6px] or [--press-scale:0.97].
+ */
+@utility lift {
+  transition-property: translate, scale, box-shadow, border-color, background-color, color;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-snappy);
+
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 calc(var(--lift-y, 4px) * -1);
+    }
+  }
+
+  &:active {
+    scale: var(--press-scale, 0.98);
+    transition-duration: 90ms;
+  }
 }
 
 @layer base {

@@ -18,12 +18,28 @@ export const easeBounce: [number, number, number, number] = [0.34, 1.56, 0.64, 1
 
 // ─── Spring configs ─────────────────────────────────
 
-/** Smooth hover — snappy lift, sub-100ms response */
+/** Smooth hover — snappy lift, sub-100ms response, near-critical damping */
 export const springHover = {
   type: 'spring' as const,
-  stiffness: 500,
-  damping: 35,
-  mass: 0.6,
+  stiffness: 520,
+  damping: 30,
+  mass: 0.5,
+};
+
+/** Shared-layout indicators (nav underline, capsules, toggles) — fast glide, tiny settle */
+export const springLayout = {
+  type: 'spring' as const,
+  stiffness: 550,
+  damping: 40,
+  mass: 0.7,
+};
+
+/** Modal panels — quick open, no wobble */
+export const springModal = {
+  type: 'spring' as const,
+  stiffness: 520,
+  damping: 38,
+  mass: 0.7,
 };
 
 /** Snappy hover — instant feel, crisp settle */
@@ -71,15 +87,16 @@ export const tapTransition = {
 // ─── Variants ────────────────────────────────────────
 
 /** Timeline item — slides in from left with stagger */
+// Pass the item index as `custom`; missing it falls back to 0 (no NaN delays).
 export const timelineVariants: Variants = {
   hidden: { opacity: 0, x: -24 },
-  visible: (i: number) => ({
+  visible: (i: number = 0) => ({
     opacity: 1,
     x: 0,
     transition: {
-      duration: 0.65,
+      duration: 0.6,
       ease: easeOutExpo,
-      delay: i * 0.07,
+      delay: Math.min(i, 6) * 0.06,
     },
   }),
 };
@@ -87,13 +104,13 @@ export const timelineVariants: Variants = {
 /** Card — fades up with stagger */
 export const cardVariants: Variants = {
   hidden: { opacity: 0, y: 28 },
-  visible: (i: number) => ({
+  visible: (i: number = 0) => ({
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.65,
+      duration: 0.6,
       ease: easeOutExpo,
-      delay: i * 0.07,
+      delay: Math.min(i, 6) * 0.06,
     },
   }),
 };

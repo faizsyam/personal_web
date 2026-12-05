@@ -46,7 +46,7 @@ import { InteractiveSubtitle } from './components/InteractiveHeroText';
 import HelloSticker from './components/HelloSticker';
 import PortraitReveal from './components/PortraitReveal';
 
-import { timelineVariants, cardVariants, staggerContainer, fadeUpItem } from './lib/animations';
+import { timelineVariants, cardVariants, springLayout, easeOutExpo } from './lib/animations';
 
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const BackgroundModal = lazy(() => import('./components/BackgroundModal'));
@@ -127,7 +127,7 @@ export default function App() {
           <a
             href="#home"
             onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            className="flex items-center gap-2 text-[14px] font-serif font-medium tracking-tight text-primary hover:text-accent transition-all duration-300 cursor-pointer focus:outline-none"
+            className="flex items-center gap-2 text-[14px] font-serif font-medium tracking-tight text-primary hover:text-accent transition-colors duration-150 cursor-pointer focus:outline-none"
           >
             <span className="w-6 h-6 border border-surface/80 rounded flex items-center justify-center text-[11px] font-mono text-secondary">F</span>
             Faiz
@@ -139,15 +139,7 @@ export default function App() {
                 key={navItem.id}
                 href={`#${navItem.id}`}
                 onClick={(e) => { e.preventDefault(); scrollTo(navItem.id); }}
-                whileHover={{ y: -3, transition: { type: 'spring', stiffness: 500, damping: 22, mass: 0.3 } }}
-                whileTap={{ scale: 0.95, transition: { type: 'spring', stiffness: 600, damping: 20, mass: 0.3 } }}
-                transition={{
-                  type: 'spring',
-                  stiffness: 480,
-                  damping: 12,
-                  mass: 0.7
-                }}
-                className={`inline-block text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-widest transition-colors duration-150 cursor-pointer focus:outline-none relative py-1 ${
+                className={`inline-block text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-widest lift [--lift-y:2px] [--press-scale:0.95] cursor-pointer focus:outline-none relative py-1 ${
                   activeSection === navItem.id ? 'text-primary' : 'text-secondary hover:text-primary'
                 }`}
               >
@@ -156,7 +148,7 @@ export default function App() {
                   <motion.div
                     layoutId="activeIndicator"
                     className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-highlight"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    transition={springLayout}
                   />
                 )}
               </motion.a>
@@ -178,11 +170,7 @@ export default function App() {
                   <motion.div
                     layoutId="activeLang"
                     className="absolute inset-0 bg-accent rounded-full shadow-sm"
-                    transition={{
-                      type: 'spring',
-                      stiffness: 380,
-                      damping: 30
-                    }}
+                    transition={springLayout}
                   />
                 )}
               </button>
@@ -197,11 +185,7 @@ export default function App() {
                   <motion.div
                     layoutId="activeLang"
                     className="absolute inset-0 bg-accent rounded-full shadow-sm"
-                    transition={{
-                      type: 'spring',
-                      stiffness: 380,
-                      damping: 30
-                    }}
+                    transition={springLayout}
                   />
                 )}
               </button>
@@ -245,7 +229,7 @@ export default function App() {
                             className="relative inline-block"
                             initial={{ y: 0 }}
                             whileHover={{ y: -2.5 }}
-                            transition={{ type: 'spring', stiffness: 450, damping: 20 }}
+                            transition={{ type: 'spring', stiffness: 520, damping: 24, mass: 0.5 }}
                           >
                             {isHighlight && (
                               <motion.span
@@ -285,10 +269,7 @@ export default function App() {
                   key={cta.target}
                   href={`#${cta.target}`}
                   onClick={(e) => { e.preventDefault(); scrollTo(cta.target); }}
-                  whileHover={{ y: -3, scale: 1.035, transition: { type: 'spring', stiffness: 500, damping: 22, mass: 0.3 } }}
-                  whileTap={{ scale: 0.96 }}
-                  transition={{ type: 'spring', stiffness: 500, damping: 22, mass: 0.3 }}
-                  className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-[13.5px] font-medium transition-all duration-200 cursor-pointer focus:outline-none ${idx === 0 ? 'bg-accent text-bg hover:bg-accent/90 hover:shadow-[0_8px_20px_rgba(43,76,126,0.15)]' : 'border border-surface/80 hover:border-highlight/30 bg-surface/10 hover:bg-surface/30 text-primary'}`}
+                  className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-[13.5px] font-medium lift [--lift-y:3px] [--press-scale:0.96] cursor-pointer focus:outline-none ${idx === 0 ? 'bg-accent text-bg hover:bg-accent/90 hover:shadow-[0_8px_20px_rgba(43,76,126,0.15)]' : 'border border-surface/80 hover:border-highlight/30 bg-surface/10 hover:bg-surface/30 text-primary'}`}
                 >
                   {localize({ en: cta.labelEn, id: cta.labelId }, lang)} <span>→</span>
                 </motion.a>
@@ -310,10 +291,7 @@ export default function App() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ y: -3, transition: { type: 'spring', stiffness: 500, damping: 22, mass: 0.3 } }}
-                    whileTap={{ scale: 0.95, transition: { type: 'spring', stiffness: 600, damping: 20, mass: 0.3 } }}
-                    transition={{ type: 'spring', stiffness: 450, damping: 14 }}
-                    className="inline-flex items-center gap-1.5 text-[12px] text-secondary hover:text-primary px-3 py-1.5 rounded-full border border-surface/50 hover:border-primary hover:shadow-[0_4px_12px_rgba(24,24,21,0.06)] bg-white/20 hover:bg-white/60 transition-[border-color,background-color,box-shadow,color] duration-150"
+                    className="inline-flex items-center gap-1.5 text-[12px] text-secondary hover:text-primary px-3 py-1.5 rounded-full border border-surface/50 hover:border-primary hover:shadow-[0_4px_12px_rgba(24,24,21,0.06)] bg-white/20 hover:bg-white/60 lift [--lift-y:3px] [--press-scale:0.95]"
                   >
                     <Icon className="w-3 h-3" /> {social.label}
                   </motion.a>
@@ -325,10 +303,8 @@ export default function App() {
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -4, transition: { type: 'spring', stiffness: 500, damping: 22, mass: 0.3 } }}
-              whileTap={{ scale: 0.96, transition: { type: 'spring', stiffness: 600, damping: 20, mass: 0.3 } }}
               transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="flex lg:hidden flex-col sm:flex-row gap-5 items-center sm:items-start p-5 mt-auto rounded-2xl border border-surface/60 bg-white hover:border-highlight/30 hover:shadow-md transition-all duration-300 shadow-sm cursor-pointer group"
+              className="flex lg:hidden flex-col sm:flex-row gap-5 items-center sm:items-start p-5 mt-auto rounded-2xl border border-surface/60 bg-white hover:border-highlight/30 hover:shadow-md lift shadow-sm cursor-pointer group"
             >
               <PortraitReveal
                 baseSrc="/images/profile_1.webp"
@@ -362,9 +338,7 @@ export default function App() {
           >
             {/* Photo card styled as a vintage physical specimen/draft slide */}
             <motion.div
-              whileHover={{ y: -6, transition: { type: 'spring', stiffness: 500, damping: 22, mass: 0.3 } }}
-              whileTap={{ scale: 0.96, transition: { type: 'spring', stiffness: 600, damping: 20, mass: 0.3 } }}
-              className="rounded-2xl border border-surface/60 bg-white p-3 hover:border-highlight/30 hover:shadow-lg transition-all duration-300 group cursor-pointer shadow-sm"
+              className="rounded-2xl border border-surface/60 bg-white p-3 hover:border-highlight/30 hover:shadow-lg lift [--lift-y:6px] [--press-scale:0.985] group cursor-pointer shadow-sm"
             >
               <PortraitReveal
                 baseSrc="/images/profile_1.webp"
@@ -409,10 +383,9 @@ export default function App() {
               {UI.collaborators.map((logo) => (
                 <motion.img
                   key={logo.alt}
-                  whileHover={{ scale: 1.1, transition: { type: 'spring', stiffness: 400, damping: 18 } }}
                   src={logo.src}
                   alt={logo.alt}
-                  className="h-6 sm:h-8 w-auto opacity-85 hover:opacity-100 transition-all duration-300"
+                  className="h-6 sm:h-8 w-auto opacity-85 hover:opacity-100 hover:scale-110 transition-[opacity,scale] duration-200 ease-snappy"
                 />
               ))}
             </div>
@@ -471,7 +444,7 @@ export default function App() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3, margin: '120px' }}
                 transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.36 }}
-                className="mt-4 group flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-accent/20 hover:bg-accent/[0.06] hover:border-accent/35 transition-all duration-200 self-start cursor-pointer focus:outline-none shadow-sm"
+                className="mt-4 group flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-accent/20 hover:bg-accent/[0.06] hover:border-accent/35 transition-[background-color,border-color] duration-200 self-start cursor-pointer focus:outline-none shadow-sm"
               >
                 <span className="flex flex-col items-start leading-tight">
                   <span className="text-[10px] font-mono font-bold text-accent/70 tracking-wider uppercase">{localize({ en: UI.aboutReadMore.labelEn, id: UI.aboutReadMore.labelId }, lang)}</span>
@@ -546,13 +519,11 @@ export default function App() {
                           whileInView="visible"
                           viewport={{ once: true, margin: '120px' }}
                           variants={timelineVariants}
-                          whileHover={{ y: -4, transition: { type: 'spring', stiffness: 500, damping: 22, mass: 0.3 } }}
-                          whileTap={{ scale: 0.96, transition: { type: 'spring', stiffness: 600, damping: 20, mass: 0.3 } }}
-                          transition={{ type: 'spring', stiffness: 500, damping: 22, mass: 0.3 }}
+                          custom={itemIdx}
                           onMouseEnter={() => setHoveredTimelineId(item.id)}
                           onMouseLeave={() => setHoveredTimelineId(null)}
                           onClick={() => handleTimelineClick(item)}
-                          className={`relative flex flex-col gap-1 -mx-4 rounded-xl border cursor-pointer group transition-[border-color,background-color,box-shadow] duration-150 shadow-sm ${
+                          className={`relative flex flex-col gap-1 -mx-4 rounded-xl border cursor-pointer group lift shadow-sm ${
                             isLatest
                               ? 'p-0 border-highlight/30 bg-white shadow-sm hover:border-highlight/45 hover:shadow-md'
                               : 'p-4 border-surface/60 bg-white hover:border-highlight/30'
@@ -659,12 +630,11 @@ export default function App() {
                                   initial="hidden"
                                   animate="visible"
                                   variants={timelineVariants}
-                                  whileHover={{ y: -4, transition: { type: 'spring', stiffness: 500, damping: 22, mass: 0.3 } }}
-                                  whileTap={{ scale: 0.96, transition: { type: 'spring', stiffness: 600, damping: 20, mass: 0.3 } }}
+                                  custom={hIdx}
                                   onMouseEnter={() => setHoveredTimelineId(item.id)}
                                   onMouseLeave={() => setHoveredTimelineId(null)}
                                   onClick={() => handleTimelineClick(item)}
-                                  className="relative flex flex-col gap-1 p-4 -mx-4 rounded-xl border cursor-pointer border-surface/60 bg-white shadow-sm hover:border-highlight/30 group transition-all duration-300"
+                                  className="relative flex flex-col gap-1 p-4 -mx-4 rounded-xl border cursor-pointer border-surface/60 bg-white shadow-sm hover:border-highlight/30 group lift"
                                 >
                                   {/* Emblem */}
                                   <div className="absolute -left-[35px] top-[14px] w-11 h-11 rounded-full border flex items-center justify-center overflow-hidden transition-[border-color,background-color,box-shadow] duration-300 z-10 border-highlight/25 dark:border-highlight/45 bg-white group-hover:border-highlight/60 group-hover:bg-bg">
@@ -743,12 +713,11 @@ export default function App() {
                                   initial="hidden"
                                   animate="visible"
                                   variants={timelineVariants}
-                                  whileHover={{ y: -4, transition: { type: 'spring', stiffness: 500, damping: 22, mass: 0.3 } }}
-                                  whileTap={{ scale: 0.96, transition: { type: 'spring', stiffness: 600, damping: 20, mass: 0.3 } }}
+                                  custom={cIdx}
                                   onMouseEnter={() => setHoveredTimelineId(item.id)}
                                   onMouseLeave={() => setHoveredTimelineId(null)}
                                   onClick={() => handleTimelineClick(item)}
-                                  className="relative flex flex-col gap-1 p-4 -mx-4 rounded-xl border cursor-pointer border-surface/60 bg-white shadow-sm hover:border-highlight/30 group transition-all duration-300"
+                                  className="relative flex flex-col gap-1 p-4 -mx-4 rounded-xl border cursor-pointer border-surface/60 bg-white shadow-sm hover:border-highlight/30 group lift"
                                 >
                                   {/* Emblem */}
                                   <div className="absolute -left-[35px] top-[14px] w-11 h-11 rounded-full border flex items-center justify-center overflow-hidden transition-[border-color,background-color,box-shadow] duration-300 z-10 border-highlight/25 dark:border-highlight/45 bg-white group-hover:border-highlight/60 group-hover:bg-bg">
@@ -825,9 +794,8 @@ export default function App() {
                   whileInView="visible"
                   viewport={{ once: true, margin: '120px' }}
                   variants={cardVariants}
-                  whileHover={{ y: -6, transition: { type: 'spring', stiffness: 500, damping: 22, mass: 0.3 } }}
-                  whileTap={{ scale: 0.96, transition: { type: 'spring', stiffness: 600, damping: 20, mass: 0.3 } }}
-                  className="group relative flex flex-col rounded-2xl border border-surface/60 bg-white cursor-pointer hover:border-highlight/40 hover:shadow-lg transition-all duration-300 interactive-item shadow-sm overflow-hidden"
+                  custom={idx}
+                  className="group relative flex flex-col rounded-2xl border border-surface/60 bg-white cursor-pointer hover:border-highlight/40 hover:shadow-lg lift [--lift-y:6px] [--press-scale:0.985] interactive-item shadow-sm overflow-hidden"
                 >
                       {/* Image at top — flush with card edges, no padding */}
                   {project.imagePath && (
@@ -836,7 +804,7 @@ export default function App() {
                       <img
                         src={project.imagePath}
                         alt={`${project.name} cover image`}
-                        className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                        className="w-full h-full object-cover group-hover:scale-[1.04] transition-[scale] duration-500 ease-out-expo"
                       />
                       {/* Subtle bottom fade for seamless transition to content */}
                       <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white/60 to-transparent pointer-events-none" />
@@ -852,7 +820,7 @@ export default function App() {
                     <div className="flex items-start justify-between gap-3">
                       <h4 className="text-[16.5px] font-sans text-primary group-hover:text-highlight transition-colors duration-150 font-semibold flex items-center gap-1.5 leading-tight">
                         {project.name}
-                        <ArrowUpRight className="w-4 h-4 opacity-0 scale-50 -translate-x-1.5 translate-y-1.5 group-hover:opacity-90 group-hover:scale-100 group-hover:translate-x-0 group-hover:translate-y-0 text-highlight flex-shrink-0 group-hover:rotate-12 transition-all duration-300" />
+                        <ArrowUpRight className="w-4 h-4 opacity-0 scale-50 -translate-x-1.5 translate-y-1.5 group-hover:opacity-90 group-hover:scale-100 group-hover:translate-x-0 group-hover:translate-y-0 text-highlight flex-shrink-0 group-hover:rotate-12 transition-all duration-200 ease-snappy" />
                       </h4>
                     </div>
                     <p className="text-[13.5px] sm:text-[14px] leading-relaxed text-[#2C3E50] font-light">
@@ -860,7 +828,7 @@ export default function App() {
                     </p>
                     <div className="flex flex-wrap gap-1.5 mt-1">
                       {project.domainTags.map((tag: string, i: number) => (
-                        <span key={i} className="text-[9.5px] font-mono tracking-wider uppercase text-[#33465C] px-2.5 py-0.5 bg-[#F2F4F7] border border-[#DEE2E6] rounded-md font-semibold group-hover:bg-white group-hover:text-highlight group-hover:border-[#CCD5E4] transition-all duration-300">
+                        <span key={i} className="text-[9.5px] font-mono tracking-wider uppercase text-[#33465C] px-2.5 py-0.5 bg-[#F2F4F7] border border-[#DEE2E6] rounded-md font-semibold group-hover:bg-white group-hover:text-highlight group-hover:border-[#CCD5E4] transition-colors duration-200">
                           {tag}
                         </span>
                       ))}
@@ -890,9 +858,8 @@ export default function App() {
                       initial="hidden"
                       animate="visible"
                       variants={cardVariants}
-                      whileHover={{ y: -6, transition: { type: 'spring', stiffness: 500, damping: 22, mass: 0.3 } }}
-                      whileTap={{ scale: 0.96, transition: { type: 'spring', stiffness: 600, damping: 20, mass: 0.3 } }}
-                      className="group relative flex flex-col rounded-2xl border border-surface/60 bg-white cursor-pointer hover:border-highlight/40 hover:shadow-lg transition-all duration-300 interactive-item shadow-sm overflow-hidden"
+                      custom={idx}
+                      className="group relative flex flex-col rounded-2xl border border-surface/60 bg-white cursor-pointer hover:border-highlight/40 hover:shadow-lg lift [--lift-y:6px] [--press-scale:0.985] interactive-item shadow-sm overflow-hidden"
                     >
                       {/* Image at top — flush with card edges, no padding */}
                       {project.imagePath && (
@@ -901,7 +868,7 @@ export default function App() {
                           <img
                             src={project.imagePath}
                             alt={`${project.name} cover image`}
-                            className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                            className="w-full h-full object-cover group-hover:scale-[1.04] transition-[scale] duration-500 ease-out-expo"
                           />
                           <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white/60 to-transparent pointer-events-none" />
                           {/* Type badge — top-right */}
@@ -916,7 +883,7 @@ export default function App() {
                         <div className="flex items-start justify-between gap-3">
                           <h4 className="text-[16.5px] font-sans text-primary group-hover:text-highlight transition-colors duration-150 font-semibold flex items-center gap-1.5 leading-tight">
                             {project.name}
-                            <ArrowUpRight className="w-4 h-4 opacity-0 scale-50 -translate-x-1.5 translate-y-1.5 group-hover:opacity-90 group-hover:scale-100 group-hover:translate-x-0 group-hover:translate-y-0 text-highlight flex-shrink-0 group-hover:rotate-12 transition-all duration-300" />
+                            <ArrowUpRight className="w-4 h-4 opacity-0 scale-50 -translate-x-1.5 translate-y-1.5 group-hover:opacity-90 group-hover:scale-100 group-hover:translate-x-0 group-hover:translate-y-0 text-highlight flex-shrink-0 group-hover:rotate-12 transition-all duration-200 ease-snappy" />
                           </h4>
                         </div>
                         <p className="text-[13.5px] sm:text-[14px] leading-relaxed text-[#2C3E50] font-light">
@@ -924,7 +891,7 @@ export default function App() {
                         </p>
                         <div className="flex flex-wrap gap-1.5 mt-1">
                           {project.domainTags.map((tag: string, i: number) => (
-                            <span key={i} className="text-[9.5px] font-mono tracking-wider uppercase text-[#33465C] px-2.5 py-0.5 bg-[#F2F4F7] border border-[#DEE2E6] rounded-md font-semibold group-hover:bg-white group-hover:text-highlight group-hover:border-[#CCD5E4] transition-all duration-300">
+                            <span key={i} className="text-[9.5px] font-mono tracking-wider uppercase text-[#33465C] px-2.5 py-0.5 bg-[#F2F4F7] border border-[#DEE2E6] rounded-md font-semibold group-hover:bg-white group-hover:text-highlight group-hover:border-[#CCD5E4] transition-colors duration-200">
                               {tag}
                             </span>
                           ))}
@@ -941,10 +908,7 @@ export default function App() {
           {PROJECTS.length > 4 && (
             <motion.button
               onClick={() => setShowMoreProjects(!showMoreProjects)}
-              whileHover={{ y: -3, scale: 1.035, transition: { type: 'spring', stiffness: 500, damping: 22, mass: 0.3 } }}
-              whileTap={{ scale: 0.96 }}
-              transition={{ type: 'spring', stiffness: 500, damping: 22, mass: 0.3 }}
-              className="self-center inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-surface/80 hover:border-highlight/30 bg-surface/10 hover:bg-surface/30 text-primary text-[13.5px] transition-[background-color,border-color] duration-200 cursor-pointer focus:outline-none mt-2"
+              className="self-center inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-surface/80 hover:border-highlight/30 bg-surface/10 hover:bg-surface/30 text-primary text-[13.5px] lift [--lift-y:3px] [--press-scale:0.96] cursor-pointer focus:outline-none mt-2"
             >
               <span className="font-mono text-[11px] tracking-wider uppercase font-semibold">
                 {showMoreProjects
@@ -1002,9 +966,8 @@ export default function App() {
                   whileInView="visible"
                   viewport={{ once: true, margin: '120px' }}
                   variants={cardVariants}
-                  whileHover={{ y: -6, transition: { type: 'spring', stiffness: 500, damping: 22, mass: 0.3 } }}
-                  whileTap={{ scale: 0.96, transition: { type: 'spring', stiffness: 600, damping: 20, mass: 0.3 } }}
-                  className="group flex flex-wrap items-start gap-4 sm:gap-5 p-4 sm:p-5 cursor-pointer rounded-2xl border border-surface/60 bg-white shadow-sm hover:border-highlight/40 hover:shadow-lg transition-all duration-300 interactive-item"
+                  custom={idx}
+                  className="group flex flex-wrap items-start gap-4 sm:gap-5 p-4 sm:p-5 cursor-pointer rounded-2xl border border-surface/60 bg-white shadow-sm hover:border-highlight/40 hover:shadow-lg lift [--lift-y:6px] [--press-scale:0.985] interactive-item"
                 >
                   {/* Left: Text content */}
                   <div className="flex-1 flex flex-col gap-1.5 min-w-0">
@@ -1017,7 +980,7 @@ export default function App() {
 
                     <h4 className="text-[15.5px] sm:text-[17px] font-serif tracking-tight text-primary group-hover:text-highlight transition-colors duration-150 font-semibold leading-snug flex items-center gap-1.5">
                       {write.title}
-                      <ArrowUpRight className="w-4 h-4 opacity-0 scale-50 -translate-x-1.5 translate-y-1.5 group-hover:opacity-90 group-hover:scale-100 group-hover:translate-x-0 group-hover:translate-y-0 text-highlight flex-shrink-0 group-hover:rotate-12 transition-all duration-300" />
+                      <ArrowUpRight className="w-4 h-4 opacity-0 scale-50 -translate-x-1.5 translate-y-1.5 group-hover:opacity-90 group-hover:scale-100 group-hover:translate-x-0 group-hover:translate-y-0 text-highlight flex-shrink-0 group-hover:rotate-12 transition-all duration-200 ease-snappy" />
                     </h4>
 
                     <p className="text-[13px] text-secondary leading-relaxed font-light line-clamp-2">
@@ -1027,11 +990,11 @@ export default function App() {
 
                   {/* Right: Thumbnail */}
                   {write.imagePath && (
-                    <div className="flex-shrink-0 h-20 sm:h-24 aspect-[4/3] rounded-lg overflow-hidden bg-surface/30 border border-surface/50 group-hover:border-highlight/20 transition-all duration-300">
+                    <div className="flex-shrink-0 h-20 sm:h-24 aspect-[4/3] rounded-lg overflow-hidden bg-surface/30 border border-surface/50 group-hover:border-highlight/20 transition-colors duration-200">
                       <img
                         src={write.imagePath}
                         alt={write.title}
-                        className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                        className="w-full h-full object-cover group-hover:scale-[1.04] transition-[scale] duration-500 ease-out-expo"
                       />
                     </div>
                   )}
@@ -1089,18 +1052,11 @@ export default function App() {
                     target={isEmail ? undefined : '_blank'}
                     rel="noopener noreferrer"
                     onClick={isEmail ? handleEmailClick : undefined}
-                    whileHover={{ y: -4, transition: { type: 'spring', stiffness: 500, damping: 22, mass: 0.3 } }}
-                    whileTap={{ scale: 0.96, transition: { type: 'spring', stiffness: 600, damping: 20, mass: 0.3 } }}
                     initial={{ opacity: 0, y: 28 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-60px' }}
-                    transition={{
-                      type: 'spring',
-                      stiffness: 180,
-                      damping: 18,
-                      delay: gridIdx * 0.08
-                    }}
-                    className={`group flex items-center justify-between p-4.5 rounded-xl border border-surface/60 bg-white hover:border-surface transition-all duration-300 shadow-sm hover:shadow-md ${link.brandClass}`}
+                    transition={{ duration: 0.6, ease: easeOutExpo, delay: gridIdx * 0.06 }}
+                    className={`group flex items-center justify-between p-4.5 rounded-xl border border-surface/60 bg-white hover:border-surface lift shadow-sm hover:shadow-md ${link.brandClass}`}
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       <div className={`flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-200 flex-shrink-0 ${link.iconBgClass}`}>

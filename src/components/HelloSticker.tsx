@@ -8,7 +8,7 @@ export default function HelloSticker() {
     <div className="relative inline-block w-full max-w-[220px] sm:max-w-[250px] mb-4 mt-0 ml-7 select-none">
       {/* Decorative physical drop shadow behind the sticker */}
       <div
-        className="absolute inset-[3px] bg-black/10 blur-[4px] rounded-xl transform rotate-[-2.5deg] pointer-events-none transition-opacity duration-300"
+        className="absolute inset-[3px] bg-black/10 blur-[4px] rounded-xl transform rotate-[-2.5deg] pointer-events-none transition-opacity duration-200 ease-snappy"
         style={{
           clipPath: 'polygon(0% 0%, 100% 0%, 100% 90%, 90% 100%, 0% 100%)',
           opacity: isHovered ? 0.85 : 0.25,
@@ -30,14 +30,10 @@ export default function HelloSticker() {
           y: -6,
           rotate: -0.5,
           scale: 1.035,
-          boxShadow: 'rgba(24, 24, 21, 0.12) 0px 12px 28px, rgba(24, 24, 21, 0.06) 0px 4px 12px, inset rgba(255, 255, 255, 0.5) 0px 1px 0px 0px, inset rgba(0,0,0,0.06) 0px -3px 0px 0px'
         }}
         whileTap={{ rotate: 1, scale: 0.985 }}
-        transition={{
-          type: 'spring',
-          stiffness: 220,
-          damping: 22
-        }}
+        // One snappy spring for entrance, hover and press: hover-out must not inherit a slow settle
+        transition={{ type: 'spring', stiffness: 420, damping: 28, mass: 0.6 }}
         className="relative w-full aspect-[16/9.5] select-none cursor-grab active:cursor-grabbing"
       >
         {/* Cute faiz sticker — stuck on the label, peeks out top-left */}
